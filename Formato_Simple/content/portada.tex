@@ -1,0 +1,137 @@
+%% =====================================================================
+%%  content/portada.tex  -  PORTADA (página completa, fondo verde)
+%% ---------------------------------------------------------------------
+%%  Para un informe nuevo SOLO hay que cambiar los datos de abajo.
+%%  El diseño (posiciones, hexágonos, colores) está más abajo y no hace
+%%  falta tocarlo. Los colores se definen en style.cls (sección 5).
+%% =====================================================================
+
+%% ---------- DATOS DE LA PORTADA (editar aquí) ----------
+\newcommand{\portadaTitulo}{ENTREGABLE-5}
+\newcommand{\portadaSubtitulo}{Conversiones Decimales Hexadecimales y Binario}
+\newcommand{\portadaCurso}{Computación en Red I - 10}
+\newcommand{\portadaFecha}{8 de Octubre de 2026}
+\newcommand{\portadaAnio}{2026}
+\newcommand{\portadaCarrera}{Ingeniería de Sistemas}
+\newcommand{\portadaDocente}{Toshiro Nagata Bolivar}
+% Un integrante por línea, cada uno con \textbullet\enspace y terminado en \\
+\newcommand{\portadaIntegrantes}{%
+  \textbullet\enspace Bedoya Quispe, José Matias%
+}
+
+%% ---------- DISEÑO (no hace falta modificar) ----------
+\thispagestyle{empty}   % La portada no lleva encabezado
+\begin{tikzpicture}[remember picture, overlay]
+
+  % Fondo verde que cubre toda la hoja
+  \fill[bgred] (current page.south west) rectangle (current page.north east);
+
+  % Hexágonos concéntricos decorativos (arriba a la izquierda)
+  \foreach \i in {1,...,30}{
+    \node[regular polygon, regular polygon sides=6,
+          draw=patternred, line width=0.45pt, fill=none,
+          minimum size=\i*0.8cm, rotate=30, inner sep=0pt]
+    at ([xshift=1.8cm, yshift=-7.1cm]current page.north west) {};
+  }
+
+  % Hexágonos concéntricos decorativos (abajo a la izquierda) + año
+  \foreach \i in {1,...,30}{
+    \node[regular polygon, regular polygon sides=6,
+          draw=patternred, line width=0.45pt, fill=none,
+          minimum size=\i*0.8cm, rotate=30, inner sep=0pt]
+    at ([xshift=3cm, yshift=3.5cm]current page.south west) {};
+  }
+  \node[regular polygon, regular polygon sides=6,
+        fill=hexfill, shape border rotate=30, minimum size=2.2cm, inner sep=0pt]
+  at ([xshift=3cm, yshift=3.5cm]current page.south west)
+  {\textcolor{white}{\fontsize{12}{15}\bfseries\selectfont \portadaAnio}};
+
+  %% -- Logo y nombre de la universidad --
+  \node[anchor=north west]
+  at ([xshift=10.5cm, yshift=-2.0cm]current page.north west)
+  {\includegraphics[width=2cm, keepaspectratio]{img/ucsm.logo.solo.green.sinfondo.png}};
+
+  \draw[white!35!bgred, line width=0.7pt]
+    ([xshift=12.8cm, yshift=-2.0cm]current page.north west) --
+    ([xshift=12.8cm, yshift=-4.6cm]current page.north west);
+
+  \node[anchor=north west, align=left, text width=6cm]
+  at ([xshift=13.1cm, yshift=-2.1cm]current page.north west)
+  {%
+    \textcolor{labelcol}{\fontsize{8}{10}\selectfont UNIVERSIDAD}\\[0.1cm]
+    \textcolor{white}{\fontsize{18}{21}\bfseries\selectfont CATÓLICA}\\[0.05cm]
+    \textcolor{white}{\fontsize{9}{11}\selectfont DE SANTA MARÍA}%
+  };
+
+  %% -- Título, subtítulo y curso --
+  \node[anchor=north west, text width=9cm, align=left]
+  at ([xshift=10.5cm, yshift=-8.0cm]current page.north west)
+  {\textcolor{white}{\fontsize{26}{32}\bfseries\selectfont \portadaTitulo}};
+
+  \node[anchor=north west]
+  at ([xshift=10.5cm, yshift=-10.8cm]current page.north west)
+  {\textcolor{white}{\fontsize{13}{16}\itshape\selectfont \portadaSubtitulo}};
+
+  \draw[white!50!bgred, line width=0.5pt]
+    ([xshift=10.5cm, yshift=-11.5cm]current page.north west) --
+    ([xshift=19.5cm, yshift=-11.5cm]current page.north west);
+
+  \node[anchor=north west]
+  at ([xshift=11.2cm, yshift=-12.0cm]current page.north west)
+  {\textcolor{white}{\fontsize{10}{13}\scshape\selectfont \portadaCurso}};
+
+  %% -- Fecha de entrega --
+  \node[anchor=north west]
+  at ([xshift=10.5cm, yshift=-13.4cm]current page.north west)
+  {\textcolor{labelcol}{\fontsize{8}{10}\bfseries\selectfont FECHA DE ENTREGA}};
+
+  \node[anchor=north west]
+  at ([xshift=10.5cm, yshift=-14.1cm]current page.north west)
+  {\textcolor{white}{\fontsize{10}{12}\selectfont \portadaFecha}};
+
+  \draw[white!30!bgred, line width=0.4pt]
+    ([xshift=10.5cm, yshift=-14.8cm]current page.north west) --
+    ([xshift=19.5cm, yshift=-14.8cm]current page.north west);
+
+  %% -- Integrantes --
+  \node[anchor=north west]
+  at ([xshift=10.5cm, yshift=-15.2cm]current page.north west)
+  {\textcolor{labelcol}{\fontsize{8}{10}\bfseries\selectfont INTEGRANTES DEL GRUPO}};
+
+  \node[anchor=north west]
+  at ([xshift=10.5cm, yshift=-15.9cm]current page.north west)
+  {\parbox{8.5cm}{\color{white}\fontsize{10}{14}\selectfont \portadaIntegrantes}};
+
+  \draw[white!30!bgred, line width=0.4pt]
+    ([xshift=10.5cm, yshift=-19.0cm]current page.north west) --
+    ([xshift=19.5cm, yshift=-19.0cm]current page.north west);
+
+  %% -- Carrera --
+  \node[anchor=north west]
+  at ([xshift=10.5cm, yshift=-19.4cm]current page.north west)
+  {\textcolor{labelcol}{\fontsize{8}{10}\bfseries\selectfont CARRERA}};
+
+  \node[anchor=north west]
+  at ([xshift=10.5cm, yshift=-20.1cm]current page.north west)
+  {\textcolor{white}{\fontsize{10}{12}\selectfont \portadaCarrera}};
+
+  \draw[white!30!bgred, line width=0.4pt]
+    ([xshift=10.5cm, yshift=-20.8cm]current page.north west) --
+    ([xshift=19.5cm, yshift=-20.8cm]current page.north west);
+
+  %% -- Docente --
+  \node[anchor=north west]
+  at ([xshift=10.5cm, yshift=-21.2cm]current page.north west)
+  {\textcolor{labelcol}{\fontsize{8}{10}\bfseries\selectfont CATEDRÁTICO}};
+
+  \node[anchor=north west]
+  at ([xshift=10.5cm, yshift=-21.9cm]current page.north west)
+  {\textcolor{white}{\fontsize{10}{12}\selectfont \portadaDocente}};
+
+  \draw[white!30!bgred, line width=0.4pt]
+    ([xshift=10.5cm, yshift=-22.6cm]current page.north west) --
+    ([xshift=19.5cm, yshift=-22.6cm]current page.north west);
+
+\end{tikzpicture}
+\null
+\clearpage

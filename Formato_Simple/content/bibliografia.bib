@@ -1,0 +1,94 @@
+% =====================================================================
+%  content/bibliografia.bib  -  BASE DE DATOS DE REFERENCIAS (BibTeX)
+% ---------------------------------------------------------------------
+%  Cada referencia tiene una CLAVE (la palabra después de la llave) que
+%  se usa para citarla en el texto: \parencite{rfc791} -> (Postel, 1981)
+%  El orden aquí no importa: BibTeX las ordena alfabéticamente (estilo autor-año).
+%
+%  Tipos más usados:
+%    @book       -> libro         (author, title, publisher, year)
+%                   Edición: dentro del título -> title = {Java (11.ª ed.)}
+%    @misc       -> página web    (author, title, howpublished, year, note = {\url{...}})
+%    @article    -> artículo      (author, title, journal, volume, number, pages, year, note)
+%    @techreport -> RFC / informe (author, title, type, number, institution, year, note)
+%
+%  Autores: "Apellido, Nombre and Apellido, Nombre".
+%  Autor que es una institución: con doble llave -> author = {{Cisco Networking Academy}}
+%  Sin fecha conocida: year = {s.f.}
+%  Enlace o DOI: note = {\url{https://...}}
+%  Para exportar desde Google Scholar: botón "Citar" -> "BibTeX".
+% =====================================================================
+
+@book{cisco2020,
+  author    = {{Cisco Networking Academy}},
+  title     = {Introduction to networks},
+  publisher = {Cisco},
+  year      = {2020},
+}
+
+@techreport{rfc9293,
+  author      = {Eddy, Wesley},
+  title       = {Transmission control protocol ({TCP})},
+  type        = {RFC},
+  number      = {9293},
+  institution = {Internet Engineering Task Force},
+  year        = {2022},
+  note        = {\url{https://www.rfc-editor.org/rfc/rfc9293}},
+}
+
+@misc{ietf_suite,
+  author       = {{Internet Engineering Task Force}},
+  title        = {Internet protocol suite},
+  howpublished = {RFC Editor},
+  year         = {2022},
+  note         = {\url{https://www.rfc-editor.org/}},
+}
+
+@techreport{rfc826,
+  author      = {Plummer, David C.},
+  title       = {An {Ethernet} address resolution protocol: Or converting network
+                 addresses to 48.bit {Ethernet} address for transmission on {Ethernet} hardware},
+  type        = {RFC},
+  number      = {826},
+  institution = {Internet Engineering Task Force},
+  year        = {1982},
+  note        = {\url{https://www.rfc-editor.org/rfc/rfc826}},
+}
+
+@techreport{rfc768,
+  author      = {Postel, Jon},
+  title       = {User datagram protocol},
+  type        = {RFC},
+  number      = {768},
+  institution = {Internet Engineering Task Force},
+  year        = {1980},
+  note        = {\url{https://www.rfc-editor.org/rfc/rfc768}},
+}
+
+@techreport{rfc791,
+  author      = {Postel, Jon},
+  title       = {Internet protocol},
+  type        = {RFC},
+  number      = {791},
+  institution = {Internet Engineering Task Force},
+  year        = {1981},
+  note        = {\url{https://www.rfc-editor.org/rfc/rfc791}},
+}
+
+@techreport{rfc792,
+  author      = {Postel, Jon},
+  title       = {Internet control message protocol},
+  type        = {RFC},
+  number      = {792},
+  institution = {Internet Engineering Task Force},
+  year        = {1981},
+  note        = {\url{https://www.rfc-editor.org/rfc/rfc792}},
+}
+
+@misc{wireshark2026,
+  author       = {{Wireshark Foundation}},
+  title        = {Wireshark user's guide},
+  howpublished = {Wireshark},
+  year         = {2026},
+  note         = {\url{https://www.wireshark.org/docs/wsug_html/}},
+}

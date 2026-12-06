@@ -1,0 +1,41 @@
+%% =====================================================================
+%%  content/integrantes.tex  -  CABECERA DEL INFORME (primera página)
+%% ---------------------------------------------------------------------
+%%  Este informe NO usa portada completa: la primera página empieza con
+%%  esta cabecera (logo UCSM | nombre universidad y escuela | logo EPIS),
+%%  el nombre del curso y la tabla con los datos del alumno.
+%%  Para un informe nuevo: cambiar curso, sesión y la fila de la tabla.
+%% =====================================================================
+\thispagestyle{empty}   % Primera página sin encabezado (ya tiene logos)
+
+% ---------- LOGOS + UNIVERSIDAD ----------
+\noindent
+\vspace{-2.2cm}
+
+% Fuente de los títulos: ptm = Times New Roman (phv = Helvetica/Arial, pag = Avant Garde)
+\begin{tabular}{@{}m{0.16\textwidth} m{0.64\textwidth} m{0.16\textwidth}@{}}
+  \centering\raisebox{0.3cm}{\includegraphics[width=2.0cm]{img/ucsm.logo.solo.green.sinfondo.png}} &
+  \centering
+  {\fontfamily{ptm}\selectfont\bfseries\Large UNIVERSIDAD CATÓLICA DE SANTA MARÍA}\\[-2pt]
+  \rule{\linewidth}{0.6pt}\\[2pt]
+  {\fontfamily{ptm}\selectfont\bfseries\large ESCUELA PROFESIONAL DE INGENIERÍA DE SISTEMAS} &
+  \centering\raisebox{0.3cm}{\includegraphics[width=2.5cm]{img/ucsm_Logo_epis_sin_fondo.png}}  % Logo EPIS (derecha)
+\end{tabular}
+
+% ---------- CURSO Y SESIÓN ----------
+\begin{center}
+  {\bfseries\large Computación en Red I -- 10}\\[0.5cm]
+  {\bfseries\itshape\large Sesión 08}
+\end{center}
+
+% ---------- DATOS DEL ALUMNO ----------
+% Una fila por integrante: código/DNI & apellidos, nombres & fecha \\ \hline
+\noindent
+\renewcommand{\arraystretch}{1}
+\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{0.2\textwidth}|>{\centering\arraybackslash}X|>{\centering\arraybackslash}p{0.2\textwidth}|}
+  \hline
+  \textbf{\small CÓDIGO/DNI} & \textbf{\small APELLIDOS Y NOMBRES} & \textbf{\small FECHA} \\
+  \hline
+  2025003516/60063337 & Bedoya Quispe, José Matías & 29/11/26 \\
+  \hline
+\end{tabularx}

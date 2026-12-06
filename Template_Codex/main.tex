@@ -1,0 +1,98 @@
+%% =====================================================================
+%%  main.tex  -  ARCHIVO PRINCIPAL DEL INFORME (se compila este)
+%% ---------------------------------------------------------------------
+%%  Curso   : Lenguajes de Programación III - Grupo 04
+%%  Informe : Sesión 10 - Java Swing Avanzado
+%%
+%%  COMPILADOR: pdfLaTeX (el de Overleaf por defecto y el más rápido).
+%%  Overleaf: Menú -> Compiler -> pdfLaTeX. XeLaTeX también funciona, pero es más lento.
+%%
+%%  ¿Dónde se edita cada cosa?
+%%    content/portada.tex       -> Portada (título, fecha, integrantes, docente)
+%%    content/integrantes.tex   -> Hoja con códigos de los integrantes
+%%    content/texto.tex         -> CUERPO del informe
+%%    content/bibliografia.bib  -> Referencias en BibTeX (APA automático)
+%%    content/bibliografia.tex  -> Imprime la lista de referencias
+%%    content/anexos.tex        -> Anexos opcionales (enlaces a repositorios, etc.)
+%%    style.cls                 -> Estilo general (no hace falta tocarlo)
+%%    img/                      -> Imágenes (logos de la UCSM)
+%%
+%%  Plantilla original: @diegocostares (open-source-uc), adaptada para UCSM.
+%% =====================================================================
+
+\documentclass{style}
+
+% Título que aparece en las propiedades del PDF
+\hypersetup{pdftitle={LPIII - Sesión 10: Java Swing Avanzado - Grupo 04}}
+
+\begin{document}
+
+%% ---------------------------------------------------------------------
+%% ENCABEZADO (aparece en todas las páginas excepto portada)
+%% ---------------------------------------------------------------------
+% Izquierda: logo UCSM + nombre de la universidad, escuela y facultad.
+% Para quitar el encabezado: borrar este bloque y la sección 6 de style.cls.
+% El logo se carga UNA sola vez en una caja y se reutiliza en cada página
+% (con \includegraphics directo se procesaría de nuevo en cada hoja: más lento).
+\newsavebox{\logoencabezado}
+\sbox{\logoencabezado}{\includegraphics[width=18mm]{img/ucsm.logo.solo.png}}
+\fancyhead[L]{%
+  \begin{picture}(0,0) \put(-40,16){\usebox{\logoencabezado}} \end{picture}
+  \put(8,40){\textcolor{gray}{\scriptsize\begin{tabular}{l}
+    UNIVERSIDAD CATÓLICA SANTA MARÍA\\
+    ESCUELA DE INGENIERÍA DE SISTEMAS\\
+    FACULTAD DE CIENCIAS E INGENIERÍAS FÍSICAS Y FORMALES
+  \end{tabular}}}%
+}
+% Derecha: vacío. Para poner el logo de la EPIS, copiar ucsm_Logo_epis_sin_fondo.png
+% (está en Formato_Simple/img/) a img/ y reemplazar por:
+%   \fancyhead[R]{\begin{picture}(0,0) \put(-85,12){\includegraphics[width=30mm]{img/ucsm_Logo_epis_sin_fondo.png}} \end{picture}}
+\fancyhead[R]{}
+
+%% ---------------------------------------------------------------------
+%% PORTADA  (elegir UNA opción)
+%% ---------------------------------------------------------------------
+% Opción 1: portada diseñada en LaTeX (activa)
+\input{content/portada}
+% Opción 2: portada hecha en otro programa y exportada a PDF (tamaño carta)
+%   (requiere \usepackage{pdfpages} antes de \begin{document})
+%   \includepdf[pages=-]{img/Portada.pdf}
+% Opción 3: sin portada -> comentar las dos líneas anteriores.
+
+%% ---------------------------------------------------------------------
+%% INTEGRANTES
+%% ---------------------------------------------------------------------
+\input{content/integrantes}
+\newpage
+
+%% ---------------------------------------------------------------------
+%% ÍNDICES  (comentar este bloque si el informe no los necesita)
+%% ---------------------------------------------------------------------
+\setstretch{1}
+\tableofcontents
+\newpage
+\listoftables
+\listoffigures
+% \lstlistoflistings   % Índice de bloques de código (opcional)
+\vspace*{\fill}
+\setstretch{1.15}      % Interlineado normal para el resto del documento
+
+%% ---------------------------------------------------------------------
+%% CONTENIDO
+%% ---------------------------------------------------------------------
+\newpage
+\input{content/texto}
+
+%% ---------------------------------------------------------------------
+%% BIBLIOGRAFÍA
+%% ---------------------------------------------------------------------
+\newpage
+\input{content/bibliografia}
+
+%% ---------------------------------------------------------------------
+%% ANEXOS  (descomentar si se necesitan)
+%% ---------------------------------------------------------------------
+% \newpage
+% \input{content/anexos}
+
+\end{document}

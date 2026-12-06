@@ -1,0 +1,113 @@
+%% =====================================================================
+%%  main.tex  -  PLANTILLA DE EJEMPLO (UCSM / EPIS)
+%% ---------------------------------------------------------------------
+%%  Este proyecto es una GUÍA: al compilarlo, el PDF muestra cómo se usa
+%%  cada comando de style.cls (portada, figuras, tablas, código, citas...).
+%%  Para hacer un informe real: copiar esta carpeta, cambiar los datos de
+%%  la portada/integrantes y reemplazar content/texto.tex por tu contenido.
+%%
+%%  COMPILADOR: pdfLaTeX (el de Overleaf por defecto y el más rápido).
+%%  Overleaf: Menú -> Compiler -> pdfLaTeX. XeLaTeX también funciona, pero es más lento.
+%%
+%%  ORDEN DEL DOCUMENTO (cada parte es un archivo de content/):
+%%    1. Encabezado de página ...... aquí mismo (\fancyhead)
+%%    2. Portada ................... content/portada.tex   (o cabecera.tex)
+%%    3. Integrantes ............... content/integrantes.tex
+%%    4. Índices ................... aquí mismo (\tableofcontents, ...)
+%%    5. Cuerpo .................... content/texto.tex     (guía de comandos)
+%%    6. Referencias ............... content/bibliografia.tex + .bib
+%%    7. Anexos .................... content/anexos.tex
+%%
+%%  Regla general: una línea que empieza con % está DESACTIVADA.
+%%  Para activar/desactivar una parte, quitar/poner el % al inicio.
+%% =====================================================================
+
+%% ---------------------------------------------------------------------
+%% PREÁMBULO: configuración antes de \begin{document}
+%% ---------------------------------------------------------------------
+\documentclass{style}   % Carga style.cls (paquetes, colores, comandos)
+
+% Título del PDF (se ve en la pestaña del navegador / propiedades)
+\hypersetup{pdftitle={Plantilla de informes UCSM - EPIS}}
+
+% (Opcional) Cambiar colores de los títulos. Colores disponibles: red,
+% blue, black, ForestGreen, NavyBlue, ... o uno propio con \definecolor.
+% \colorlet{colorSeccion}{NavyBlue}
+% \colorlet{colorSubseccion}{black}
+% \colorlet{colorSubsubseccion}{black}
+
+\begin{document}
+
+%% ---------------------------------------------------------------------
+%% 1. ENCABEZADO DE PÁGINA (todas las páginas excepto portada)
+%% ---------------------------------------------------------------------
+% Izquierda: escudo UCSM + nombre de universidad, escuela y facultad.
+% \put(x,y) mueve el elemento: x = horizontal, y = vertical (en puntos).
+% El logo se carga UNA sola vez en una caja y se reutiliza en cada página
+% (con \includegraphics directo se procesaría de nuevo en cada hoja: más lento).
+\newsavebox{\logoencabezado}
+\sbox{\logoencabezado}{\includegraphics[width=18mm]{img/ucsm.logo.solo.png}}
+\fancyhead[L]{%
+  \begin{picture}(0,0) \put(-40,16){\usebox{\logoencabezado}} \end{picture}
+  \put(8,40){\textcolor{gray}{\scriptsize\begin{tabular}{l}
+    UNIVERSIDAD CATÓLICA SANTA MARÍA\\
+    ESCUELA DE INGENIERÍA DE SISTEMAS\\
+    FACULTAD DE CIENCIAS E INGENIERÍAS FÍSICAS Y FORMALES
+  \end{tabular}}}%
+}
+% Derecha: vacío. Para poner el logo de la EPIS, cambiar la línea por:
+%   \fancyhead[R]{\begin{picture}(0,0) \put(-85,12){\includegraphics[width=30mm]{img/ucsm_Logo_epis_sin_fondo.png}} \end{picture}}
+\fancyhead[R]{}
+% Pie de página: número de página al centro (valor por defecto).
+% \fancyfoot[C]{\thepage}
+
+%% ---------------------------------------------------------------------
+%% 2. PORTADA  (dejar activa SOLO UNA de las tres opciones)
+%% ---------------------------------------------------------------------
+% Opción A: portada completa en verde, diseñada en LaTeX
+\input{content/portada}
+% Opción B: portada hecha en Canva/Word, exportada a PDF tamaño carta
+%   (guardar el archivo como img/Portada.pdf)
+%   (requiere \usepackage{pdfpages} antes de \begin{document})
+% \includepdf[pages=-]{img/Portada.pdf}
+% Opción C: sin portada; la primera hoja empieza con una cabecera de
+%   logos UCSM + EPIS y la tabla del alumno (estilo informe de laboratorio).
+%   Si usas esta opción, comenta también "integrantes" e "índices".
+% \input{content/cabecera}
+
+%% ---------------------------------------------------------------------
+%% 3. INTEGRANTES
+%% ---------------------------------------------------------------------
+\input{content/integrantes}
+\newpage
+
+%% ---------------------------------------------------------------------
+%% 4. ÍNDICES  (comentar todo el bloque si no se necesitan)
+%% ---------------------------------------------------------------------
+\setstretch{1}        % Interlineado simple para los índices
+\tableofcontents      % Índice de contenido (secciones)
+\newpage
+\listoftables         % Índice de tablas
+\listoffigures        % Índice de figuras (imágenes)
+\lstlistoflistings    % Índice de bloques de código con caption
+\setstretch{1.15}     % Volver al interlineado normal
+
+%% ---------------------------------------------------------------------
+%% 5. CUERPO DEL INFORME
+%% ---------------------------------------------------------------------
+\newpage
+\input{content/texto}
+
+%% ---------------------------------------------------------------------
+%% 6. REFERENCIAS (se generan solas desde content/bibliografia.bib)
+%% ---------------------------------------------------------------------
+\newpage
+\input{content/bibliografia}
+
+%% ---------------------------------------------------------------------
+%% 7. ANEXOS (opcional)
+%% ---------------------------------------------------------------------
+\newpage
+\input{content/anexos}
+
+\end{document}

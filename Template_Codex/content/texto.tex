@@ -1,0 +1,443 @@
+%% =====================================================================
+%%  content/texto.tex  -  CUERPO DEL INFORME  [GUÍA DE USO - TEMPLATE CODEX]
+%% ---------------------------------------------------------------------
+%%  Este archivo es una GUÍA: cada ejemplo muestra el CÓDIGO (recuadro
+%%  gris) y debajo el RESULTADO tal como sale en el PDF.
+%%  Enfoque: informes de programación (código Java, tablas de clases y pruebas).
+%%
+%%  Para escribir tu informe: borra todo desde "\section{Ayuda general}"
+%%  y escribe tu contenido usando los mismos comandos.
+%%  Secciones de esta guía:
+%%    1. Ayuda general (compilar, editar, reglas básicas)
+%%    2. Tablas comunes (con bordes, APA, ancho completo, combinadas,
+%%       con color, anchas, largas y las específicas de esta plantilla)
+%%    3. Lo propio de esta plantilla
+%%    4. Imágenes, citas y referencias cruzadas
+%%    5. Problemas frecuentes
+%% =====================================================================
+
+\section{Ayuda general}
+
+\subsection{Cómo compilar}
+\begin{itemize}
+  \item Compila con \textbf{pdfLaTeX} (es el más rápido y el que Overleaf usa por defecto). En Overleaf: \emph{Menu} $\rightarrow$ \emph{Compiler} $\rightarrow$ \emph{pdfLaTeX}. XeLaTeX también funciona, pero tarda más.
+  \item Las referencias las procesa \texttt{BibTeX} automáticamente (es rápido). Si una cita o una referencia \verb|\ref| sale como \textbf{??} o \textbf{(?)}, hay que pulsar \emph{Recompile}, o \emph{Recompile from scratch} si el problema sigue.
+  \item El archivo que se compila es siempre \texttt{main.tex}. Los demás se unen a él con \verb|\input{content/...}|.
+\end{itemize}
+
+\subsection{Dónde se edita cada cosa}
+\begin{tabularx}{\textwidth}{|l|X|}
+  \hline
+  \textbf{Archivo} & \textbf{Qué contiene} \\ \hline
+  \texttt{main.tex} & Orden de las partes, encabezado, título del PDF. Para activar o desactivar una parte se quita o se pone \%. \\ \hline
+  \texttt{content/portada.tex} & Datos de la portada: título, fecha, integrantes y docente. Están en un bloque aparte al inicio del archivo. \\ \hline
+  \texttt{content/integrantes.tex} & Tabla de integrantes con código y porcentaje de participación. \\ \hline
+  \texttt{content/texto.tex} & Cuerpo del informe (este archivo). \\ \hline
+  \texttt{content/bibliografia.bib} & Referencias en BibTeX; salen solas en formato autor-año (tipo APA). \\ \hline
+  \texttt{content/anexos.tex} & Anexos opcionales. \\ \hline
+  \texttt{style.cls} & Estilo: colores, títulos y comandos. No hace falta tocarlo. \\ \hline
+  \texttt{img/} & Imágenes. Se insertan con \texttt{\textbackslash fig} escribiendo solo el nombre del archivo. \\ \hline
+\end{tabularx}
+
+\subsection{Reglas básicas de LaTeX}
+\begin{itemize}
+  \item \textbf{Párrafos:} se separan con una línea en blanco; un solo salto de línea no hace nada.
+  \item \textbf{Comentarios:} todo lo que va después de \verb|%| no se imprime.
+  \item \textbf{Caracteres especiales:} \verb|\% \$ \& \# \_ \{ \}| se escriben con barra invertida delante.
+  \item \textbf{Comillas:} se usa \verb|\enquote{texto}| o \verb|``texto''|, nunca las comillas \verb|"| del teclado.
+  \item \textbf{Formato:} \verb|\textbf{negrita}|, \verb|\textit{cursiva}|, \verb|\texttt{codigo}|.
+  \item \textbf{Saltos:} \verb|\newpage| pasa a una página nueva y \verb|\vspace{0.5cm}| agrega espacio vertical.
+  \item \textbf{Títulos:} \verb|\section{...}|, \verb|\subsection{...}| y \verb|\subsubsection{...}|. Con \verb|*| (\verb|\section*{...}|) no se numeran.
+\end{itemize}
+
+\section{Tablas comunes}
+
+\subsection{Reglas que sirven para todas las tablas}
+\begin{itemize}
+  \item Las columnas se separan con \verb|&| y cada fila termina con \verb|\\|. Una tabla de 3 columnas lleva 2 \verb|&| por fila.
+  \item El formato de columnas va entre llaves: \texttt{l} (izquierda), \texttt{c} (centro), \texttt{r} (derecha) y \texttt{p\{3cm\}} (ancho fijo con salto de línea). \texttt{|} dibuja una línea vertical.
+  \item \verb|\hline| dibuja una línea horizontal. Con \texttt{booktabs} se usan \verb|\toprule|, \verb|\midrule| y \verb|\bottomrule|.
+  \item Según APA, el \textbf{título} (\verb|\caption|) va \textbf{arriba} y la \textbf{nota} (fuente) va abajo.
+  \item \verb|\label{tab:nombre}| permite citar la tabla con \verb|Tabla \ref{tab:nombre}|, y la tabla aparece en el índice de tablas.
+  \item \texttt{[H]} deja la tabla exactamente en ese lugar, sin que se mueva a otra página.
+\end{itemize}
+
+\subsection{Tabla básica con bordes}
+\begin{lstlisting}[style=codigolatex]
+\begin{table}[H]
+  \centering
+  \caption{Tabla básica con bordes}
+  \label{tab:basica}
+  \begin{tabular}{|l|c|r|}
+    \hline
+    \textbf{Izquierda} & \textbf{Centro} & \textbf{Derecha} \\ \hline
+    Texto           & 10              & 3.50             \\ \hline
+    Más texto       & 20              & 12.00            \\ \hline
+  \end{tabular}
+\end{table}
+\end{lstlisting}
+\textbf{Resultado:}
+\begin{table}[H]
+  \centering
+  \caption{Tabla básica con bordes}
+  \label{tab:basica}
+  \begin{tabular}{|l|c|r|}
+    \hline
+    \textbf{Izquierda} & \textbf{Centro} & \textbf{Derecha} \\ \hline
+    Texto           & 10              & 3.50             \\ \hline
+    Más texto       & 20              & 12.00            \\ \hline
+  \end{tabular}
+\end{table}
+
+\subsection{Tabla en formato APA (recomendada para informes)}
+Es la tabla más limpia: no lleva líneas verticales y usa \texttt{booktabs}. La nota con la fuente va debajo.
+\begin{lstlisting}[style=codigolatex]
+\begin{table}[H]
+  \caption{Tabla en formato APA}
+  \label{tab:apa}
+  \begin{tabular}{lcc}
+    \toprule
+    \textbf{Lenguaje} & \textbf{Tipado} & \textbf{Compilado} \\
+    \midrule
+    Java   & Estático & Sí (bytecode) \\
+    Python & Dinámico & No            \\
+    C++    & Estático & Sí            \\
+    \bottomrule
+  \end{tabular}
+  \\ \textit{\scriptsize Nota: Elaboración propia.}
+\end{table}
+\end{lstlisting}
+\textbf{Resultado:}
+\begin{table}[H]
+  \caption{Tabla en formato APA}
+  \label{tab:apa}
+  \begin{tabular}{lcc}
+    \toprule
+    \textbf{Lenguaje} & \textbf{Tipado} & \textbf{Compilado} \\
+    \midrule
+    Java   & Estático & Sí (bytecode) \\
+    Python & Dinámico & No            \\
+    C++    & Estático & Sí            \\
+    \bottomrule
+  \end{tabular}
+  \\ \textit{\scriptsize Nota: Elaboración propia.}
+\end{table}
+
+\subsection{Tabla a todo el ancho con texto largo}
+En \texttt{tabularx}, la columna \texttt{X} ocupa el espacio que sobra y su texto salta de línea solo.
+\begin{lstlisting}[style=codigolatex]
+\begin{table}[H]
+  \caption{Tabla a todo el ancho con texto largo}
+  \label{tab:ancho}
+  \begin{tabularx}{\textwidth}{|l|X|}
+    \hline
+    \textbf{Término} & \textbf{Descripción} \\ \hline
+    JVM & Máquina virtual que ejecuta el bytecode de Java en cualquier
+          sistema operativo, sin volver a compilar el programa. \\ \hline
+    JDK & Kit de desarrollo: incluye el compilador javac, la JVM y las
+          bibliotecas estándar. \\ \hline
+  \end{tabularx}
+\end{table}
+\end{lstlisting}
+\textbf{Resultado:}
+\begin{table}[H]
+  \caption{Tabla a todo el ancho con texto largo}
+  \label{tab:ancho}
+  \begin{tabularx}{\textwidth}{|l|X|}
+    \hline
+    \textbf{Término} & \textbf{Descripción} \\ \hline
+    JVM & Máquina virtual que ejecuta el bytecode de Java en cualquier
+          sistema operativo, sin volver a compilar el programa. \\ \hline
+    JDK & Kit de desarrollo: incluye el compilador javac, la JVM y las
+          bibliotecas estándar. \\ \hline
+  \end{tabularx}
+\end{table}
+
+\subsection{Columnas de ancho fijo}
+\texttt{p\{9cm\}} fija el ancho de la columna. \verb|>{\centering\arraybackslash}| delante centra el texto de esa columna.
+\begin{lstlisting}[style=codigolatex]
+\begin{table}[H]
+  \centering
+  \caption{Columnas de ancho fijo}
+  \label{tab:fijo}
+  \begin{tabular}{|>{\centering\arraybackslash}p{2.5cm}|p{9cm}|}
+    \hline
+    \textbf{Paso} & \textbf{Descripción} \\ \hline
+    1 & Crear el proyecto y la clase principal. \\ \hline
+    2 & Diseñar la interfaz y conectar los eventos de los botones
+        con sus acciones. \\ \hline
+  \end{tabular}
+\end{table}
+\end{lstlisting}
+\textbf{Resultado:}
+\begin{table}[H]
+  \centering
+  \caption{Columnas de ancho fijo}
+  \label{tab:fijo}
+  \begin{tabular}{|>{\centering\arraybackslash}p{2.5cm}|p{9cm}|}
+    \hline
+    \textbf{Paso} & \textbf{Descripción} \\ \hline
+    1 & Crear el proyecto y la clase principal. \\ \hline
+    2 & Diseñar la interfaz y conectar los eventos de los botones
+        con sus acciones. \\ \hline
+  \end{tabular}
+\end{table}
+
+\subsection{Celdas combinadas}
+\verb+\multicolumn{3}{c|}{...}+ une 3 columnas y \verb|\multirow{2}{*}{...}| une 2 filas. \verb|\cline{2-4}| dibuja la línea solo de la columna 2 a la 4. En la fila siguiente, la celda que ocupa el \verb|\multirow| se deja vacía.
+\begin{lstlisting}[style=codigolatex]
+\begin{table}[H]
+  \centering
+  \caption{Celdas combinadas}
+  \label{tab:combinadas}
+  \begin{tabular}{|c|c|c|c|}
+    \hline
+    \multirow{2}{*}{\textbf{Sede}} & \multicolumn{3}{c|}{\textbf{Hosts por LAN}} \\ \cline{2-4}
+                                   & LAN1 & LAN2 & Total \\ \hline
+    HQ                             & 50   & 50   & 100   \\ \hline
+    Branch1                        & 20   & 20   & 40    \\ \hline
+  \end{tabular}
+\end{table}
+\end{lstlisting}
+\textbf{Resultado:}
+\begin{table}[H]
+  \centering
+  \caption{Celdas combinadas}
+  \label{tab:combinadas}
+  \begin{tabular}{|c|c|c|c|}
+    \hline
+    \multirow{2}{*}{\textbf{Sede}} & \multicolumn{3}{c|}{\textbf{Hosts por LAN}} \\ \cline{2-4}
+                                   & LAN1 & LAN2 & Total \\ \hline
+    HQ                             & 50   & 50   & 100   \\ \hline
+    Branch1                        & 20   & 20   & 40    \\ \hline
+  \end{tabular}
+\end{table}
+
+\subsection{Encabezado de color y filas alternadas}
+\verb|\rowcolor{color}| pinta una fila y \verb|\rowcolors{2}{color1}{color2}| alterna colores desde la fila 2. Los colores \texttt{verdetabla} y \texttt{verdeclaro} están definidos en \texttt{style.cls}.
+\begin{lstlisting}[style=codigolatex]
+\begin{table}[H]
+  \centering
+  \caption{Tabla con encabezado de color y filas alternadas}
+  \label{tab:color}
+  \rowcolors{2}{verdeclaro}{white}
+  \begin{tabular}{lll}
+    \rowcolor{verdetabla}
+    \textcolor{white}{\textbf{Comando}} & \textcolor{white}{\textbf{Función}} & \textcolor{white}{\textbf{Ejemplo}} \\
+    ping     & Probar conectividad   & \texttt{ping 8.8.8.8}           \\
+    ipconfig & Ver la IP del equipo  & \texttt{ipconfig /all}          \\
+    tracert  & Ver los saltos        & \texttt{tracert ucsm.edu.pe}    \\
+    nslookup & Consultar el DNS      & \texttt{nslookup ucsm.edu.pe}   \\
+  \end{tabular}
+\end{table}
+\end{lstlisting}
+\textbf{Resultado:}
+\begin{table}[H]
+  \centering
+  \caption{Tabla con encabezado de color y filas alternadas}
+  \label{tab:color}
+  \rowcolors{2}{verdeclaro}{white}
+  \begin{tabular}{lll}
+    \rowcolor{verdetabla}
+    \textcolor{white}{\textbf{Comando}} & \textcolor{white}{\textbf{Función}} & \textcolor{white}{\textbf{Ejemplo}} \\
+    ping     & Probar conectividad   & \texttt{ping 8.8.8.8}           \\
+    ipconfig & Ver la IP del equipo  & \texttt{ipconfig /all}          \\
+    tracert  & Ver los saltos        & \texttt{tracert ucsm.edu.pe}    \\
+    nslookup & Consultar el DNS      & \texttt{nslookup ucsm.edu.pe}   \\
+  \end{tabular}
+\end{table}
+
+\subsection{Tabla demasiado ancha}
+Si la tabla no entra, hay dos soluciones. La primera es reducir la letra con \verb|{\footnotesize ...}|. La segunda es escalar la tabla completa con \verb|\resizebox{\textwidth}{!}{...}|, que es la que se usa aquí.
+\begin{lstlisting}[style=codigolatex]
+\begin{table}[H]
+  \caption{Tabla ancha reducida al ancho de la hoja}
+  \label{tab:ancha}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{|l|l|l|l|l|l|l|}
+    \hline
+    \textbf{Red} & \textbf{Prefijo} & \textbf{Máscara} & \textbf{Primera IP} &
+    \textbf{Última IP} & \textbf{Broadcast} & \textbf{Hosts} \\ \hline
+    192.168.10.0 & /26 & 255.255.255.192 & 192.168.10.1 & 192.168.10.62 & 192.168.10.63 & 62 \\ \hline
+  \end{tabular}}
+\end{table}
+\end{lstlisting}
+\textbf{Resultado:}
+\begin{table}[H]
+  \caption{Tabla ancha reducida al ancho de la hoja}
+  \label{tab:ancha}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{|l|l|l|l|l|l|l|}
+    \hline
+    \textbf{Red} & \textbf{Prefijo} & \textbf{Máscara} & \textbf{Primera IP} &
+    \textbf{Última IP} & \textbf{Broadcast} & \textbf{Hosts} \\ \hline
+    192.168.10.0 & /26 & 255.255.255.192 & 192.168.10.1 & 192.168.10.62 & 192.168.10.63 & 62 \\ \hline
+  \end{tabular}}
+\end{table}
+
+\subsection{Tabla larga (varias páginas)}
+\texttt{longtable} no lleva \verb|\begin{table}|. El encabezado se escribe dos veces: una antes de \verb|\endfirsthead| (primera página) y otra antes de \verb|\endhead|, para que se repita en las páginas siguientes.
+\begin{lstlisting}[style=codigolatex]
+{\small
+\begin{longtable}{|c|l|l|}
+  \caption{Tabla larga que continúa en varias páginas}\label{tab:larga} \\
+  \hline
+  \textbf{N.°} & \textbf{Elemento} & \textbf{Detalle} \\ \hline
+  \endfirsthead
+  \hline
+  \textbf{N.°} & \textbf{Elemento} & \textbf{Detalle} \\ \hline
+  \endhead
+  \multicolumn{3}{r}{\textit{Continúa en la siguiente página}} \\
+  \endfoot
+  \endlastfoot
+  1 & Elemento uno  & Detalle del primero \\ \hline
+  2 & Elemento dos  & Detalle del segundo \\ \hline
+  3 & Elemento tres & Detalle del tercero \\ \hline
+\end{longtable}}
+\end{lstlisting}
+\textit{Este ejemplo no se compila en la guía porque \texttt{longtable} obliga a LaTeX a compilar una vez más. Úsala solo cuando la tabla de verdad ocupe varias páginas.}
+
+\subsection{Tabla de clases del proyecto}
+Sirve para documentar las clases de un programa orientado a objetos.
+\begin{lstlisting}[style=codigolatex]
+\begin{table}[H]
+  \caption{Clases del proyecto}
+  \label{tab:clases}
+  \begin{tabularx}{\textwidth}{lXX}
+    \toprule
+    \textbf{Clase} & \textbf{Atributos} & \textbf{Métodos} \\
+    \midrule
+    \texttt{Producto} & \texttt{nombre}, \texttt{precio}, \texttt{stock}
+                      & \texttt{getPrecio()}, \texttt{setStock(int)} \\
+    \texttt{Ventana}  & \texttt{JTextField}, \texttt{JButton}, \texttt{JLabel}
+                      & \texttt{actualizar()}, \texttt{limpiar()} \\
+    \bottomrule
+  \end{tabularx}
+  \\ \textit{\scriptsize Nota: Elaboración propia.}
+\end{table}
+\end{lstlisting}
+\textbf{Resultado:}
+\begin{table}[H]
+  \caption{Clases del proyecto}
+  \label{tab:clases}
+  \begin{tabularx}{\textwidth}{lXX}
+    \toprule
+    \textbf{Clase} & \textbf{Atributos} & \textbf{Métodos} \\
+    \midrule
+    \texttt{Producto} & \texttt{nombre}, \texttt{precio}, \texttt{stock}
+                      & \texttt{getPrecio()}, \texttt{setStock(int)} \\
+    \texttt{Ventana}  & \texttt{JTextField}, \texttt{JButton}, \texttt{JLabel}
+                      & \texttt{actualizar()}, \texttt{limpiar()} \\
+    \bottomrule
+  \end{tabularx}
+  \\ \textit{\scriptsize Nota: Elaboración propia.}
+\end{table}
+
+\subsection{Tabla de casos de prueba}
+\begin{lstlisting}[style=codigolatex]
+\begin{table}[H]
+  \centering
+  \caption{Casos de prueba}
+  \label{tab:pruebas}
+  \begin{tabular}{|c|l|l|c|}
+    \hline
+    \rowcolor{verdetabla}
+    \textcolor{white}{\textbf{N.°}} & \textcolor{white}{\textbf{Entrada}} &
+    \textcolor{white}{\textbf{Resultado esperado}} & \textcolor{white}{\textbf{¿Pasó?}} \\ \hline
+    1 & Precio $= 10$      & Se actualiza la etiqueta   & Sí \\ \hline
+    2 & Precio vacío       & Mensaje de error           & Sí \\ \hline
+    3 & Stock negativo     & No permite guardar         & No \\ \hline
+  \end{tabular}
+\end{table}
+\end{lstlisting}
+\textbf{Resultado:}
+\begin{table}[H]
+  \centering
+  \caption{Casos de prueba}
+  \label{tab:pruebas}
+  \begin{tabular}{|c|l|l|c|}
+    \hline
+    \rowcolor{verdetabla}
+    \textcolor{white}{\textbf{N.°}} & \textcolor{white}{\textbf{Entrada}} &
+    \textcolor{white}{\textbf{Resultado esperado}} & \textcolor{white}{\textbf{¿Pasó?}} \\ \hline
+    1 & Precio $= 10$      & Se actualiza la etiqueta   & Sí \\ \hline
+    2 & Precio vacío       & Mensaje de error           & Sí \\ \hline
+    3 & Stock negativo     & No permite guardar         & No \\ \hline
+  \end{tabular}
+\end{table}
+
+\section{Código fuente}
+
+\subsection{Bloque de código}
+Java es el lenguaje por defecto. El bloque se abre con \verb|\begin{lstlisting}[caption={Producto.java}]| y se cierra con \verb|\end{lstlisting}|. Con \verb|caption| el bloque aparece en el índice de código. Las tildes y la ñ funcionan dentro del código.
+
+\begin{lstlisting}[caption={Producto.java}]
+public class Producto {
+    private String nombre;   // atributo
+    private double precio;
+
+    public Producto(String nombre, double precio) {
+        this.nombre = nombre;
+        this.precio = precio;
+    }
+
+    public double getPrecio() { return precio; }
+}
+\end{lstlisting}
+
+\subsection{Otros lenguajes y opciones}
+\begin{itemize}
+  \item Otro lenguaje: \verb|\begin{lstlisting}[language=Python]| o \verb|[language=C++]|.
+  \item Sin números de línea: \verb|\begin{lstlisting}[numbers=none]|.
+  \item Insertar un archivo completo: \verb|\lstinputlisting{codigo/Main.java}|. Primero hay que crear la carpeta \texttt{codigo/}.
+  \item Código dentro de una oración: \verb+\lstinline|System.out.println();|+ produce \lstinline|System.out.println();|
+  \item Índice de bloques de código: en \texttt{main.tex}, quitar el \verb|%| de \verb|\lstlistoflistings|.
+\end{itemize}
+
+\section{Imágenes, citas y referencias cruzadas}
+
+\subsection{Imágenes}
+Las imágenes se guardan en la carpeta \texttt{img/} y se insertan con \verb|\fig|:
+\begin{lstlisting}[style=codigolatex]
+\fig[captura1]{Título de la imagen}{width=0.8\textwidth}{captura1.png}
+\end{lstlisting}
+\begin{itemize}
+  \item \verb|width=0.8\textwidth| es el ancho: el 80\,\% del ancho del texto.
+  \item Para una imagen al costado del texto se usa \verb|\figposition[...]{...}{...}{archivo.png}{r}|.
+  \item Para una captura que debe numerarse como tabla se usa \verb|\tableimage[...]{...}{...}{archivo.png}{Nota}|.
+  \item Los nombres de archivo no deben tener espacios ni tildes: mejor \texttt{captura\_ping.png}.
+\end{itemize}
+
+\subsection{Referencias cruzadas}
+Se pone una etiqueta con \verb|\label{...}| y se cita con \verb|\ref{...}|. El número se actualiza solo.
+\begin{lstlisting}[style=codigolatex]
+Como muestra la Tabla \ref{tab:apa} ...      % tablas:   tab:
+Como se ve en la Imagen \ref{img:captura1}   % imágenes: img:  (con \fig)
+\end{lstlisting}
+\textbf{Resultado:} Como muestra la Tabla \ref{tab:apa}, la referencia apunta al número correcto.
+
+\subsection{Citas bibliográficas (autor-año)}
+Las referencias se escriben una sola vez en \texttt{content/bibliografia.bib}. En el texto se citan por su clave:
+\begin{lstlisting}[style=codigolatex]
+Según la documentación oficial \parencite{oracle_swing_trail}.
+\textcite{deitel2018} da más detalles.
+\end{lstlisting}
+\textbf{Resultado:}
+Según la documentación oficial \parencite{oracle_swing_trail}.
+\textcite{deitel2018} da más detalles.
+
+
+
+\section{Problemas frecuentes}
+\begin{tabularx}{\textwidth}{|l|X|}
+  \hline
+  \textbf{Mensaje / síntoma} & \textbf{Solución} \\ \hline
+  Compila muy lento & Revisa que el compilador sea pdfLaTeX (\emph{Menu} $\rightarrow$ \emph{Compiler}). \\ \hline
+  \texttt{File ... not found} & La imagen no está en \texttt{img/} o el nombre no coincide (se distinguen mayúsculas y minúsculas). \\ \hline
+  \texttt{Misplaced alignment tab \&} & Hay un \texttt{\&} fuera de una tabla. Escríbelo como \texttt{\textbackslash\&}. \\ \hline
+  \texttt{Extra alignment tab} & Una fila tiene más \texttt{\&} que columnas definidas. \\ \hline
+  \texttt{Missing \$ inserted} & Hay un \texttt{\_} o \texttt{\textasciicircum} suelto. Escríbelo como \texttt{\textbackslash\_} o ponlo entre \texttt{\$...\$}. \\ \hline
+  Cita o \texttt{\textbackslash ref} sale como \textbf{??} & Compila otra vez o usa \emph{Recompile from scratch}. \\ \hline
+  La tabla se sale de la hoja & Usa \texttt{tabularx}, \texttt{\{\textbackslash footnotesize ...\}} o \texttt{\textbackslash resizebox}. \\ \hline
+  La tabla aparece en otra página & Agrega \texttt{[H]}: \texttt{\textbackslash begin\{table\}[H]}. \\ \hline
+\end{tabularx}

@@ -1,0 +1,97 @@
+%% =====================================================================
+%%  main.tex  -  ARCHIVO PRINCIPAL DEL INFORME (se compila este)
+%% ---------------------------------------------------------------------
+%%  Curso   : Computación en Red I - 10
+%%  Informe : Sesión 08 - Subneteo VLSM
+%%
+%%  COMPILADOR: pdfLaTeX (el de Overleaf por defecto y el más rápido).
+%%  Overleaf: Menú -> Compiler -> pdfLaTeX. XeLaTeX también funciona, pero es más lento.
+%%
+%%  ¿Dónde se edita cada cosa?
+%%    content/integrantes.tex   -> Cabecera con logos, curso y datos del alumno
+%%    content/texto.tex         -> CUERPO del informe
+%%    content/bibliografia.bib  -> Referencias en BibTeX (APA automático)
+%%    content/bibliografia.tex  -> Imprime la lista de referencias
+%%    content/portada.tex       -> Portada completa opcional (desactivada)
+%%    content/anexos.tex        -> Anexos opcionales (desactivados)
+%%    style.cls                 -> Estilo general (no hace falta tocarlo)
+%%    img/                      -> Imágenes (logos de la UCSM y de la EPIS)
+%%
+%%  Plantilla original: @diegocostares (open-source-uc), adaptada para UCSM.
+%% =====================================================================
+
+\documentclass{style}
+
+% Título que aparece en las propiedades del PDF
+\hypersetup{pdftitle={Computación en Red I - Sesión 08: Subneteo VLSM}}
+
+% Las subsubsecciones de este informe van en negro (por defecto son grises)
+\colorlet{colorSubsubseccion}{black}
+
+\begin{document}
+
+%% ---------------------------------------------------------------------
+%% ENCABEZADO (aparece en todas las páginas excepto la primera)
+%% ---------------------------------------------------------------------
+% Izquierda: logo UCSM + nombre de la universidad, escuela y facultad.
+% Para quitar el encabezado: borrar este bloque y la sección 6 de style.cls.
+% El logo se carga UNA sola vez en una caja y se reutiliza en cada página
+% (con \includegraphics directo se procesaría de nuevo en cada hoja: más lento).
+\newsavebox{\logoencabezado}
+\sbox{\logoencabezado}{\includegraphics[width=18mm]{img/ucsm.logo.solo.png}}
+\fancyhead[L]{%
+  \begin{picture}(0,0) \put(-40,16){\usebox{\logoencabezado}} \end{picture}
+  \put(8,40){\textcolor{gray}{\scriptsize\begin{tabular}{l}
+    UNIVERSIDAD CATÓLICA SANTA MARÍA\\
+    ESCUELA DE INGENIERÍA DE SISTEMAS\\
+    FACULTAD DE CIENCIAS E INGENIERÍAS FÍSICAS Y FORMALES
+  \end{tabular}}}%
+}
+% Derecha: vacío. Para poner el logo de la EPIS reemplazar por:
+%   \fancyhead[R]{\begin{picture}(0,0) \put(-85,12){\includegraphics[width=30mm]{img/ucsm_Logo_epis_sin_fondo.png}} \end{picture}}
+\fancyhead[R]{}
+
+%% ---------------------------------------------------------------------
+%% PORTADA  (desactivada: este informe empieza directo con la cabecera)
+%% ---------------------------------------------------------------------
+% Opción 1: portada diseñada en LaTeX -> descomentar la línea siguiente
+%   \input{content/portada}
+% Opción 2: portada hecha en otro programa y exportada a PDF (tamaño carta)
+%   (requiere \usepackage{pdfpages} antes de \begin{document})
+%   \includepdf[pages=-]{img/Portada.pdf}
+
+%% ---------------------------------------------------------------------
+%% CABECERA CON DATOS DEL ALUMNO
+%% ---------------------------------------------------------------------
+\input{content/integrantes}
+
+%% ---------------------------------------------------------------------
+%% ÍNDICES  (desactivados; descomentar si el informe los necesita)
+%% ---------------------------------------------------------------------
+% \setstretch{1}
+% \tableofcontents
+% \newpage
+% \listoftables
+% \listoffigures
+% \vspace*{\fill}
+% \newpage
+\setstretch{1.15}   % Interlineado del documento
+
+%% ---------------------------------------------------------------------
+%% CONTENIDO
+%% ---------------------------------------------------------------------
+\input{content/texto}
+
+%% ---------------------------------------------------------------------
+%% BIBLIOGRAFÍA
+%% ---------------------------------------------------------------------
+\newpage
+\input{content/bibliografia}
+
+%% ---------------------------------------------------------------------
+%% ANEXOS  (descomentar si se necesitan)
+%% ---------------------------------------------------------------------
+% \newpage
+% \input{content/anexos}
+
+\end{document}

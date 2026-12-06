@@ -1,0 +1,73 @@
+% =====================================================================
+%  content/bibliografia.bib  -  BASE DE DATOS DE REFERENCIAS  [EJEMPLO]
+% ---------------------------------------------------------------------
+%  Cada referencia empieza con @tipo{clave, ... }. La CLAVE es la que se
+%  usa para citar en el texto:
+%      \parencite{deitel2018}  ->  (Deitel and Deitel, 2018)
+%      \textcite{deitel2018}   ->  Deitel and Deitel (2018)
+%  El orden en este archivo no importa: BibTeX ordena la lista
+%  alfabéticamente y le da formato autor-año (tipo APA) automáticamente.
+%
+%  Reglas rápidas:
+%   - Varios autores:  author = {Apellido, Nombre and Apellido, Nombre}
+%   - Autor que es una institución (doble llave):  author = {{Oracle}}
+%   - Sin fecha conocida: year = {s.f.}
+%   - Enlace o DOI: note = {\url{https://...}}
+%   - Edición: dentro del título -> title = {Java (11.ª ed.)}
+%   - Mantener mayúsculas en un título (siglas): {TCP}, {Java}
+%   - Desde Google Scholar: "Citar" -> "BibTeX" y pegar aquí.
+%
+%  Abajo hay un ejemplo de cada tipo de referencia más usado.
+% =====================================================================
+
+% ---------- LIBRO ----------
+@book{deitel2018,
+  author    = {Deitel, Paul and Deitel, Harvey},
+  title     = {Java: How to program, early objects (11.ª ed.)},
+  publisher = {Pearson},
+  year      = {2018},
+}
+
+% ---------- PÁGINA WEB (sin fecha -> s.f.) ----------
+@misc{oracle_swing_trail,
+  author       = {{Oracle}},
+  title        = {Trail: Creating a GUI with Swing},
+  howpublished = {The Java Tutorials, Oracle Corporation},
+  note         = {\url{https://docs.oracle.com/javase/tutorial/uiswing/}},
+  year         = {s.f.},
+}
+
+% ---------- ARTÍCULO DE REVISTA ----------
+@article{cerf1974,
+  author       = {Cerf, Vinton G. and Kahn, Robert E.},
+  title        = {A protocol for packet network intercommunication},
+  journal      = {IEEE Transactions on Communications},
+  volume       = {22},
+  number       = {5},
+  pages        = {637--648},
+  year         = {1974},
+  note         = {\url{https://doi.org/10.1109/TCOM.1974.1092259}},
+}
+
+% ---------- ARTÍCULO DE CONGRESO ----------
+@inproceedings{varshitha2023,
+  author    = {Varshitha, D. N. and Shreya, B. S. and Nidhi Shree, S. P. and
+               Vinutha, D. C. and Gourav, R. and Chetan, P.},
+  title     = {{IoT}-enhanced smart carry to prevent spinal cord injury by weight monitoring},
+  booktitle = {2023 International Conference on Recent Advances in Science and
+               Engineering Technology ({ICRASET})},
+  pages     = {1--5},
+  year      = {2023},
+  note      = {\url{https://doi.org/10.1109/ICRASET59632.2023.10419955}},
+}
+
+% ---------- RFC / INFORME TÉCNICO ----------
+@techreport{rfc791,
+  author      = {Postel, Jon},
+  title       = {Internet protocol},
+  type        = {RFC},
+  number      = {791},
+  institution = {Internet Engineering Task Force},
+  year        = {1981},
+  note        = {\url{https://www.rfc-editor.org/rfc/rfc791}},
+}
