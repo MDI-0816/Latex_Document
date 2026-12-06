@@ -65,7 +65,7 @@ Las tres comparten **el mismo `style.cls`**. Lo que se aprende en una sirve para
 2. En Overleaf: **New Project → Upload Project** y elige el `.zip`.
 3. En **Menu → Compiler** elige **pdfLaTeX** (el valor por defecto y el más rápido) y compila. Overleaf ejecuta **BibTeX** solo para las referencias.
 
-> **XeLaTeX también funciona**, pero compila más lento. Úsalo solo si quieres otra fuente con `\setmainfont`.
+> **XeLaTeX también funciona**, pero compila más lento. Úsalo solo si quieres otra fuente con `\setmainfont` Para el uso del formato simple funciona mejor por la fuente que tiene el XeLaTeX.
 
 ---
 
@@ -94,6 +94,12 @@ Cada archivo empieza con un **bloque de comentarios** que explica qué hace y c�
 - Si no usas citas todavía, comenta `\input{content/bibliografia}` en `main.tex`. Así BibTeX no corre.
 - Comprime las capturas grandes antes de subirlas a `img/` (un PNG de 2–3 MB tarda en procesarse).
 
+## Objetivos
+Se busca mejorar la calidad de los documentos presentados en la Escuela Profesional de Ingeniería de Sistemas, tomando como base las plantillas públicas de la UC.
+
+Asimismo, se busca facilitar a los estudiantes de Ingeniería la elaboración de documentos que incluyan código de programación y, en una etapa posterior, incorporar soporte para documentos que utilicen fórmulas matemáticas.
+
+Se pretende ofrecer distintas opciones de formato para que los estudiantes puedan elegir la que mejor se adapte a sus necesidades. Actualmente, la UCSM no permite el uso de LaTeX para la presentación de tesis; por ello, esta herramienta estará orientada únicamente a laboratorios e informes sencillos y técnicos, cuyos formatos todavía no están contemplados dentro de las plantillas principales.
 
 ## Créditos
 
