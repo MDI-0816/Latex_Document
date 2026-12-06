@@ -97,5 +97,5 @@ Cada archivo empieza con un **bloque de comentarios** que explica qué hace y c�
 
 ## Créditos
 
-Basado en la plantilla de informes de [@diegocostares](https://github.com/diegocostares/latex-templates) (open-source-uc), adaptada para la **UCSM – EPIS**.
+Basado en la plantilla de informes de diegocostares (open-source-uc), adaptada para la **UCSM – EPIS**.
 Los logos pertenecen a la Universidad Católica de Santa María y a su Escuela Profesional de Ingeniería de Sistemas.
